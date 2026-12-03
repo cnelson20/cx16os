@@ -8,7 +8,7 @@ A preemptive multitasking, terminal-based operating system for the Commander X16
  
 > **cx16os requires a 65C816 CPU**, which is not the X16's stock processor. Earlier versions ran on the 65C02, but the 65C816's 16-bit features make both the kernal and programs faster and easier to write assembly for.
  
-<!-- TODO: add a screenshot or GIF of the shell running a few programs -->
+![The cx16os shell running neofetch in the Commander X16 emulator](preview.png)
  
 ## Features
  
@@ -25,14 +25,6 @@ A preemptive multitasking, terminal-based operating system for the Commander X16
 ```sh
 x16emu -c816 -ram 2048k -cart roam.crt -sdcard cx16os.img -rtc -noemucmdkeys
 ```
- 
-   | Flag | Why |
-   |------|-----|
-   | `-c816` | Emulates the required 65C816 CPU |
-   | `-cart roam.crt` | ROAM cartridge, needed by some C programs |
-   | `-rtc` | Real-time clock, used by programs like `date` |
-   | `-noemucmdkeys` | Lets <kbd>Ctrl</kbd>+<kbd>D</kbd> close a program's stdin instead of detaching the SD card |
-   | `-ram 2048k` | Optional; it makes little difference |
  
 3. [Boot cx16os](#booting).
  
@@ -53,21 +45,6 @@ BOOT
 ```
  
 You should get a `shell` prompt. If you get a `READY` prompt on a black screen in the ISO character set instead, something went wrong; see the [install guide](install_guide.md).
- 
-## Building from source
- 
-You'll need `git`, `make`, and `x16emu`.
- 
-```sh
-git clone https://github.com/cnelson20/cx16os.git
-cd cx16os/src
-make        # builds the OS into mnt/
-make sd     # also builds cx16os.img (needs sudo on Linux; qemu + an admin shell on Windows)
-```
- 
-Rename the generated `mnt/` folder to `OS/` before copying it to an SD card. See the [build and install guide](install_guide.md) for details.
-
-Linked [here](https://youtube.com/playlist?list=PL6Qw6zQd_TAgCfqDzm2todHUmw-plGori&si=5HZ_-fU7lQB0XV-m) is a series of videos exploring parts of cx16os.
 
 ## Docs
 
